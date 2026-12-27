@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
   const service = createServiceClient()
   await service
     .from('profiles')
-    .upsert({ id: user.id, plan: 'free' }, { onConflict: 'id' })
+    .upsert({ id: user.id, plan: 'free' }, { onConflict: 'id', ignoreDuplicates: true })
 
   const { data, error } = await supabase
     .from('subjects')
